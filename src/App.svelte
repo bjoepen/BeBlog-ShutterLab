@@ -4,6 +4,7 @@
   import { onMount } from 'svelte';
   import { parseMeasurement } from './serial';
   import MeasurementComparison from './MeasurementComparison.svelte';
+  import CameraExport from './CameraExport.svelte';
   import { appendMeasurement, emptyStore, latestBySpeed } from './profiles';
   import type { ProfileStore } from './profiles';
   let store = $state<ProfileStore>(emptyStore());
@@ -195,7 +196,7 @@
           {/each}
         </tbody></table></div>
       {/if}
-      {#key camera.id}<MeasurementComparison {camera}/>{/key}
+      {#key camera.id}<MeasurementComparison {camera}/><CameraExport {camera}/>{/key}
     </section>
   {/if}
   <footer>Entwicklungsstand 0.1 · Simulierte Messwerte werden nicht gespeichert.</footer>
