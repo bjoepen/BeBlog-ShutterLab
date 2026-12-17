@@ -40,4 +40,4 @@ Impuls: 11944 us | 11.944 ms | 1/83.7 s
 
 Die Zeitbasis beträgt eine Mikrosekunde. Die tatsächliche Messgenauigkeit hängt unter anderem von ADC-Abfrage, Programmlaufzeit, Sensorik und Schwellwerten ab. Der Aufbau ist nicht kalibriert.
 
-Das spätere Kommunikationsprotokoll der Desktopanwendung ist noch nicht festgelegt. Dieser Referenzstand bleibt zunächst unverändert.
+ShutterLab 0.1.0 verwendet dieses bestehende zeilenbasierte Ausgabeformat und übernimmt den ganzzahligen Mikrosekundenwert. Die USB-Schnittstelle wird mit 115200 Baud geöffnet. Dieser Firmware-Referenzstand bleibt unverändert.

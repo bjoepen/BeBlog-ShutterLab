@@ -4,26 +4,37 @@ Ein schlankes Desktopwerkzeug zur Messung, Auswertung und Dokumentation der Vers
 
 **Ein Werkzeug, kein Ökosystem.**
 
-## Funktionen (geplant)
+## Version 0.1.0
 
-- Verschlusszeiten mit einem Raspberry Pi Pico optisch messen.
-- Einzelmessungen, Mittelwert, Streuung und effektive Verschlusszeit auswerten.
-- Belichtungsabweichung in EV berechnen und eine passende Einstellung am Belichtungsmesser empfehlen.
-- Kamerabezogene Messreihen lokal speichern und exportieren.
+- Optische Verschlusszeitenmessung mit Raspberry Pi Pico über USB.
+- Drei Einzelmessungen pro Messreihe, Statistik und Belichtungsabweichung in EV.
+- Empfehlung einer passenden Verschlusszeit am Belichtungsmesser einschließlich Restabweichung.
+- Historische und individuell eingebbare Verschlusszeiten.
+- Lokale JSON-Kameraprofile mit datierten Messreihen und historischem Vergleich.
+- PDF-Korrekturkarten (85 × 55 mm), CSV- und Markdown-Export.
+- Simulationsmodus ohne Speicherung fiktiver Messwerte.
 
-## Technik
+## Installation und Bedienung
 
-- Desktop: Tauri, Svelte, TypeScript und Rust
-- Messhardware: Raspberry Pi Pico, Fotodiode, MicroPython und USB-Serial
-- Entwicklungsplattform: macOS (Mac mini)
+Die primäre Zielplattform ist macOS auf Apple Silicon. Die DMG wird lokal aus dem Repository gebaut; siehe [Entwicklung und Release](docs/development.md). Die Anwendung aus der DMG in den Programme-Ordner ziehen.
 
-Die zeitkritische Messung erfolgt direkt auf dem Pico, unabhängig von USB und Desktopanwendung.
+1. Das [Messprogramm](firmware/Belichtungszeit.py) als `main.py` auf einem Pico mit MicroPython speichern. Den [Messaufbau](firmware/README.md) beachten.
+2. ShutterLab öffnen, Pico / USB auswählen und die serielle Schnittstelle verbinden.
+3. Optional ein Kameraprofil anlegen oder auswählen.
+4. Nominelle Verschlusszeit auswählen und die Messreihe starten.
+5. Kameraverschluss dreimal auslösen. ShutterLab wertet automatisch aus.
+6. Reale Messreihe bei Bedarf im Kameraprofil speichern.
+7. Messhistorie vergleichen oder die Korrekturkarte bzw. das Messprotokoll exportieren.
 
-## Projektstatus
+PDF-Korrekturkarten bei 100 % / tatsächlicher Größe drucken.
 
-Hardware-Proof-of-Concept erfolgreich. Erste Referenzmessungen mit der Lubitel 166 Universal liegen vor. Die Desktopanwendung befindet sich in Planung.
+## Technik und Daten
 
-Der Messaufbau ist nicht kalibriert. Die Ergebnisse dienen der fotografischen Orientierung und sind nicht metrologisch rückführbar.
+Tauri, Svelte, TypeScript und Rust; Raspberry Pi Pico, Fotodiode und MicroPython. Die zeitkritische Messung erfolgt direkt auf dem Pico, unabhängig von USB und Desktopanwendung.
+
+Kameraprofile liegen lokal unter `~/Library/Application Support/de.beblog.shutterlab/profiles.json`. Zum Sichern diese Datei bei geschlossener Anwendung kopieren.
+
+Der Messaufbau ist nicht kalibriert. Die Ergebnisse dienen der fotografischen Orientierung und sind nicht metrologisch rückführbar. Die Empfehlungen verwenden angenommene Drittelstufen des Belichtungsmessers.
 
 Keine Cloud, keine Benutzerkonten, keine unnötige Komplexität.
 
