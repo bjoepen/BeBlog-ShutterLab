@@ -1,4 +1,6 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
+mod profiles;
+use profiles::{load_profiles, save_profiles};
 use serialport::{ClearBuffer, SerialPort};
 use std::{io::ErrorKind, sync::Mutex, time::Duration};
 
@@ -65,7 +67,7 @@ fn read_port(state: tauri::State<'_, SerialState>) -> Result<Vec<String>, String
 fn main() {
     tauri::Builder::default()
         .manage(SerialState::default())
-        .invoke_handler(tauri::generate_handler![list_ports, open_port, close_port, clear_port, read_port])
+        .invoke_handler(tauri::generate_handler![list_ports, open_port, close_port, clear_port, read_port, load_profiles, save_profiles])
         .run(tauri::generate_context!())
         .expect("error while running ShutterLab");
 }

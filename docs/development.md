@@ -1,6 +1,6 @@
 # Entwicklung
 
-Erster Stand: Messansicht mit expliziter Simulation. Keine Verbindung zum Pico, keine Speicherung von simulierten Daten.
+Messansicht mit Simulation oder Pico/USB. Simulierte Messwerte werden nicht gespeichert.
 
 ```sh
 pnpm install
@@ -12,4 +12,4 @@ pnpm tauri dev
 
 Für die native Anwendung sind Rust und die macOS Command Line Tools erforderlich. Lockfiles nach der ersten lokalen Installation einchecken.
 
-Als nächstes: serielle Übernahme des bestehenden Pico-Ausgabeformats, anschließend lokale JSON-Kameraprofile mit datierten Messreihen und Export. Die ursprüngliche Firmware bleibt unverändert.
+Kameraprofile und datierte Messreihen werden als lesbare JSON-Datei im Tauri-App-Datenverzeichnis gespeichert (macOS: ~/Library/Application Support/de.beblog.shutterlab/profiles.json). Alte Messreihen bleiben erhalten. Die Datei enthält Rohwerte in Mikrosekunden; Auswertungen werden neu berechnet. Zum Sichern die Datei bei geschlossener Anwendung kopieren. Der Export und ein gezielter Vergleich zweier Messzeitpunkte folgen. Die ursprüngliche Firmware bleibt unverändert.
