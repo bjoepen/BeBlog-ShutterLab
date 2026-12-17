@@ -12,8 +12,8 @@
     "windows": [
       {
         "title": "BeBlog ShutterLab",
-        "width": 850,
-        "height": 800,
+        "width": 1200,
+        "height": 850,
         "minWidth": 480,
         "minHeight": 500
       }

@@ -122,6 +122,7 @@
 </script>
 <main>
   <header><div><h1>BeBlog ShutterLab</h1><p>Verschlusszeiten messen und verstehen.</p></div><span class="mode">{mode==='simulation'?'Simulation · kein Pico verbunden':connected?'Pico verbunden':'Pico nicht verbunden'}</span></header>
+  <div class="setup-grid">
   <section>
     <label for="mode">Betriebsmodus</label>
     <select id="mode" bind:value={mode} disabled={active||busy||saving} onchange={changeMode}><option value="simulation">Simulation</option><option value="hardware">Pico / USB</option></select>
@@ -148,6 +149,8 @@
     {#if profileError}<p role="alert">{profileError}</p>{/if}
     {#if profileStatus}<p role="status">{profileStatus}</p>{/if}
   </section>
+  </div>
+  <div class="measurement-grid">
   <section>
     <label for="nominal">Nominelle Verschlusszeit</label>
     <select id="nominal" bind:value={nominal} disabled={active||busy||custom||saving} onchange={()=>{samples=[];active=false;}}>
@@ -165,10 +168,10 @@
     {:else}<button onclick={start} disabled={busy||saving||!validNominal||(mode==='hardware'&&!connected)}>{result?'Messreihe wiederholen':'Messreihe starten'}</button>{/if}
   </section>
   {#if result}
-    <section><h2>Auswertung</h2>
+    <section class="result-panel"><h2>Auswertung</h2>
       <dl><div><dt>Mittelwert</dt><dd>{fmt(result.meanUs/1000)} ms</dd></div><div><dt>Effektive Verschlusszeit</dt><dd>{speed(Math.round(result.effective))}</dd></div><div><dt>Standardabweichung</dt><dd>{fmt(result.sdUs/1000)} ms</dd></div><div><dt>Belichtungsabweichung</dt><dd>{ev(result.ev)}</dd></div><div><dt>Minimum</dt><dd>{fmt(result.minUs/1000)} ms</dd></div><div><dt>Maximum</dt><dd>{fmt(result.maxUs/1000)} ms</dd></div></dl>
       <p>Streuung (Min–Max): {fmt(result.spreadEv,2)} EV</p>
-      <aside><h2>Fotografische Empfehlung</h2><dl><div><dt>Kamera</dt><dd>{speed(selectedNominal!)}</dd></div><div><dt>Belichtungsmesser</dt><dd>{speed(result.recommended)}</dd></div></dl><p>Restabweichung: {ev(result.residualEv)}</p><small>Empfehlung auf Basis angenommener Drittelstufen. Messaufbau nicht kalibriert.</small></aside>
+      <aside><h2>Fotografische Empfehlung</h2><dl class="recommendation"><div><dt>Kamera</dt><dd>{speed(selectedNominal!)}</dd></div><div><dt>Belichtungsmesser</dt><dd>{speed(result.recommended)}</dd></div></dl><p>Restabweichung: {ev(result.residualEv)}</p><small>Empfehlung auf Basis angenommener Drittelstufen. Messaufbau nicht kalibriert.</small></aside>
       {#if mode==='hardware'}
         <label for="measurement-notes" style="margin-top:16px">Bemerkung zur Messreihe (optional)</label>
         <input id="measurement-notes" type="text" bind:value={measurementNotes} disabled={saved||saving}/>
@@ -176,7 +179,10 @@
         {#if !camera}<small> Zum Speichern zuerst ein Kameraprofil auswählen.</small>{/if}
       {/if}
     </section>
+  {:else}
+    <section class="empty-result"><h2>Auswertung</h2><p>Nach drei Messungen erscheinen hier die statistische Auswertung und die fotografische Empfehlung.</p></section>
   {/if}
+  </div>
   {#if camera}
     <section>
       <div class="section-title"><h2>Messhistorie · {camera.name}</h2><button class="secondary" onclick={()=>showHistory=!showHistory}>{showHistory?'Nur letzte Werte':'Alle Messreihen'}</button></div>
@@ -194,12 +200,26 @@
 </main>
 <style>
   :global(*){box-sizing:border-box} :global(body){margin:0;background:#f3f4f6;color:#20242a;font:15px system-ui,sans-serif}
-  main{max-width:780px;margin:0 auto;padding:24px} header,.section-title,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  main{max-width:1440px;margin:0 auto;padding:20px 24px} header,.section-title,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
   h1{font-size:26px;margin:0} h2{font-size:18px;margin:12px 0} p{margin:8px 0 16px;color:#535d69} .mode,small,dt,footer{font-size:13px;color:#586270}
-  section{background:white;border:1px solid #dfe3e8;border-radius:12px;padding:20px;margin:18px 0} label{display:block;margin-bottom:8px}
+  section{background:white;border:1px solid #dfe3e8;border-radius:12px;padding:16px;margin:12px 0;min-width:0} label{display:block;margin-bottom:8px}
   details{margin-top:12px} summary{cursor:pointer;margin-bottom:12px} details label{margin-top:10px} input[type=text]{font:inherit;padding:9px 12px;border:1px solid #aeb7c3;border-radius:7px;width:100%;margin-bottom:10px} .history{overflow-x:auto} table{width:100%;border-collapse:collapse;font-size:13px} th,td{text-align:left;padding:9px 6px;border-bottom:1px solid #e5e9ef} .note{display:block}
   .custom-toggle{margin:12px 0;display:flex;align-items:center;gap:8px} input[type=number]{font:inherit;padding:10px 14px;border:1px solid #aeb7c3;border-radius:7px;width:100%;margin-bottom:8px}
   select,button{font:inherit;padding:10px 14px;border-radius:7px} select{width:100%;border:1px solid #aeb7c3;background:white;color:#20242a} button{background:#275c93;color:white;border:0;cursor:pointer} button:disabled{opacity:.5;cursor:default} button.secondary{background:#e5e9ef;color:#20242a}
   .samples,dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 20px} .samples>div,dl>div{background:#f1f3f6;padding:12px;border-radius:7px} strong,dd{display:block;font-size:19px;margin:6px 0 0;font-variant-numeric:tabular-nums} dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .setup-grid,.measurement-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+  .setup-grid>section,.measurement-grid>section{margin:0}
+  .setup-grid{margin:12px 0 14px}
+  .measurement-grid{margin-bottom:14px}
+  .setup-grid h2,.result-panel>h2,.empty-result>h2{margin-top:0}
+  .setup-grid p:last-child{margin-bottom:0}
+  .result-panel dl{margin:8px 0 12px}
+  .result-panel dl>div{padding:9px 12px}
+  .result-panel p{margin:6px 0 10px}
+  .recommendation>div:last-child{background:#e8f1eb}
+  .recommendation>div:last-child dd{color:#17643b;font-weight:650;font-size:24px}
+  .empty-result{min-height:180px}
+  .samples strong{font-size:clamp(14px,1.5vw,19px)}
+  @media(max-width:850px){.setup-grid,.measurement-grid{grid-template-columns:minmax(0,1fr)}}
   aside{border-top:1px solid #dfe3e8;padding-top:8px} footer{text-align:center} @media(max-width:480px){main{padding:12px} .samples{grid-template-columns:1fr}}
 </style>
