@@ -1,0 +1,43 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100/
+.Trashes/
+
+# Node / pnpm / Svelte
+node_modules/
+.pnpm-store/
+.svelte-kit/
+.vite/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+npm-debug.log*
+pnpm-debug.log*
+
+# Rust / Tauri
+target/
+/src-tauri/gen/schemas/
+
+# Python / MicroPython
+__pycache__/
+*.py[cod]
+*.mpy
+.venv/
+venv/
+.pytest_cache/
+
+# Local editor settings
+.vscode/
+.idea/
+*.swp
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.log
