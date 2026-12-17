@@ -3,6 +3,7 @@
   import { invoke, isTauri } from '@tauri-apps/api/core';
   import { onMount } from 'svelte';
   import { parseMeasurement } from './serial';
+  import MeasurementComparison from './MeasurementComparison.svelte';
   import { appendMeasurement, emptyStore, latestBySpeed } from './profiles';
   import type { ProfileStore } from './profiles';
   let store = $state<ProfileStore>(emptyStore());
@@ -194,6 +195,7 @@
           {/each}
         </tbody></table></div>
       {/if}
+      {#key camera.id}<MeasurementComparison {camera}/>{/key}
     </section>
   {/if}
   <footer>Entwicklungsstand 0.1 · Simulierte Messwerte werden nicht gespeichert.</footer>
