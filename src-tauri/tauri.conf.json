@@ -1,0 +1,28 @@
+{
+  "productName": "BeBlog ShutterLab",
+  "version": "0.1.0",
+  "identifier": "de.beblog.shutterlab",
+  "build": {
+    "beforeDevCommand": "pnpm dev",
+    "devUrl": "http://127.0.0.1:1420",
+    "beforeBuildCommand": "pnpm build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "BeBlog ShutterLab",
+        "width": 850,
+        "height": 800,
+        "minWidth": 480,
+        "minHeight": 500
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": false
+  }
+}
