@@ -1,4 +1,4 @@
-export const cameraSpeeds = [1, 2, 4, 8, 15, 30, 60, 125, 250, 500, 1000, 2000, 4000];
+export const cameraSpeeds = [1, 2, 4, 5, 8, 10, 15, 20, 25, 30, 50, 60, 100, 125, 200, 250, 300, 500, 1000, 2000, 4000];
 export const meterSpeeds = [1, 1.3, 1.6, 2, 2.5, 3.2, 4, 5, 6, 8, 10, 13, 15, 20, 25, 30, 40, 50, 60, 80, 100, 125, 160, 200, 250, 320, 400, 500, 640, 800, 1000, 1250, 1600, 2000, 2500, 3200, 4000];
 export function analyze(nominal: number, durationsUs: readonly number[]) {
   if (!Number.isFinite(nominal) || nominal <= 0 || durationsUs.length !== 3 ||

@@ -26,7 +26,7 @@ Die beiden ADC-Schwellwerte bilden eine Hysterese. Die Zeitmessung erfolgt auf d
 
 ## Verwendung
 
-Das Programm auf einem Pico mit MicroPython ausführen, beispielsweise über die REPL bzw. einen MicroPython-Editor. Die serielle Ausgabe beobachten und den Kameraverschluss auslösen.
+Für den eigenständigen Betrieb mit ShutterLab das Programm mit Thonny als `main.py` auf dem Pico speichern. Thonny schließen, den Pico vom USB trennen und erneut anschließen. MicroPython startet das Messprogramm automatisch. In ShutterLab den Betriebsmodus Pico / USB wählen und die passende serielle Schnittstelle verbinden. Die Firmware sendet die Messwerte ohne weitere Befehle.
 
 Beispielausgabe (illustrativ):
 
