@@ -21,10 +21,12 @@ Material, Druckparameter und finale Dateirevisionen: noch zu ergänzen.
 | Menge | Bauteil | Spezifikation / Hinweis |
 | --- | --- | --- |
 | 1 | Raspberry Pi Pico | MicroPython |
-| 1 | Optischer Sensor / Sensorplatine | Exakte Typbezeichnung und Beschaltung offen |
+| 1 | Optischer Sensor Eckstein SE02004 | VCC → Pico 3V3 OUT (Pin 36), GND → Pico GND, A0 / AO → Pico GPIO 26 / ADC0 (Pin 31), D0 / DO bewusst nicht angeschlossen |
 | nach Aufbau | Messschaltung und Anschlussleitungen | Tatsächliche Bauteile und Werte ergänzen |
 | 1 | Breadboard | Vorhandener Versuchsaufbau |
 | 1 | Lichtquelle | Tatsächlich eingesetzte Lichtquelle dokumentieren |
 | 1 | USB-Datenkabel | Verbindung zum Rechner |
+
+Die Firmware nutzt ausschließlich den ADC mit softwareseitiger Hysterese (`HELL = 30000`, `DUNKEL = 36000`). Der digitale Schaltausgang des Sensors und dessen einstellbare Schwelle werden nicht verwendet. Die Anschlussbeschriftung auf der Sensorplatine ist gegebenenfalls noch visuell zu bestätigen.
 
 Details siehe [Verdrahtung](wiring.md).

@@ -33,4 +33,6 @@ Der Aufbau ist nicht kalibriert und dient der fotografischen Orientierung.
 
 ## Dokumentationsstand
 
-Die mechanische Vorrichtung wurde montiert. Diese Dokumentation wird mit den tatsächlich verwendeten CAD-Dateien, Fotos, Druckparametern und der verifizierten Sensorbeschaltung vervollständigt. Offene Angaben sind in der Stückliste und Verdrahtungsdokumentation ausdrücklich markiert.
+Die mechanische Vorrichtung wurde montiert. Die fünf vorhandenen Konstruktionsdateien sind mit ihren Versionsständen verlinkt, ein Foto des Messstands ist eingebunden und die Anschlussbelegung des Sensors Eckstein SE02004 ist dokumentiert.
+
+Die Zuordnung der Dateirevisionen zum montierten Referenzstand, Material, Druckorientierung und Druckparameter sowie die offenen Angaben der Stückliste und Verdrahtung sind noch zu bestätigen oder zu ergänzen. Die Anschlussbeschriftung auf der Sensorplatine ist gegebenenfalls visuell zu prüfen.

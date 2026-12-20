@@ -1,5 +1,7 @@
 # Fotos des Messstands
 
-Hier werden die Fotos des tatsächlich montierten Messstands abgelegt. Empfohlener Dateiname für die Gesamtansicht: `test-stand.jpg` (alternativ `test-stand.jpeg` bei Beibehaltung der Originalendung).
+## Gesamtansicht
 
-Nach dem Einpflegen kann die Gesamtansicht im Haupt-README eingebunden werden. Ergänzende Aufnahmen der Sensorplatine und ihrer Verdrahtung dienen dem Nachbau. Vor Veröffentlichung private Bildinhalte und Metadaten prüfen.
+![Montierter ShutterLab-Messstand](IMG_2375.jpeg)
+
+Ergänzende Aufnahmen der Sensorplatine und ihrer Verdrahtung dienen dem Nachbau. Vor Veröffentlichung private Bildinhalte und Metadaten prüfen.

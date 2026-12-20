@@ -18,6 +18,8 @@ Ein schlankes Desktopwerkzeug zur Messung, Auswertung und Dokumentation der Vers
 
 Für die optische Messung steht ein kompakter, manuell verstellbarer Prüfstand mit 3D-gedruckten Bauteilen zur Verfügung. Der Sensor lässt sich in Höhe und Tiefe positionieren, der Ausleger bei Bedarf um 180° drehen.
 
+![Montierter ShutterLab-Messstand](hardware/images/IMG_2375.jpeg)
+
 Die [Hardwaredokumentation](hardware/README.md) ergänzt die bestehende [Firmware-Dokumentation](firmware/README.md) um den mechanischen Aufbau, die Stückliste und die Verdrahtung.
 
 ## Installation und Bedienung

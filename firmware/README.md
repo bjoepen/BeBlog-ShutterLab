@@ -11,7 +11,7 @@
 - Lichtquelle und Kameraverschluss im optischen Messweg
 - USB-Verbindung zur seriellen Ausgabe
 
-Die genaue Beschaltung und mechanische Anordnung sind noch zu dokumentieren.
+Die [Hardwaredokumentation](../hardware/README.md) beschreibt den mechanischen Aufbau und die [Anschlussbelegung des Sensors Eckstein SE02004](../hardware/wiring.md). Offene Angaben und Prüfungen sind dort aufgeführt.
 
 ## Messablauf
 

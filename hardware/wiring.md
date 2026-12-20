@@ -2,19 +2,27 @@
 
 ## Verifizierter Firmware-Referenzstand
 
-Der Pico liest den analogen Sensor über ADC am GPIO 26 aus. Die Messung erfolgt direkt auf dem Pico; erst danach wird die gemessene Dauer per USB ausgegeben. Der bestehende Messcode und das serielle Protokoll bleiben unverändert.
+Der Pico liest den Sensor ausschließlich über ADC0 am GPIO 26 aus. Die Messung erfolgt direkt auf dem Pico; erst danach wird die gemessene Dauer per USB ausgegeben. Die Hysterese wird softwareseitig mit den ADC-Schwellwerten `HELL = 30000` und `DUNKEL = 36000` realisiert. Der digitale Schaltausgang des Sensors und dessen einstellbare Schwelle werden nicht verwendet.
 
 Siehe [Firmware-Dokumentation](../firmware/README.md) und [Messprogramm](../firmware/Belichtungszeit.py).
 
 ## Tatsächliche Beschaltung
 
-Die folgenden Angaben sind am vorhandenen Aufbau zu prüfen und einzutragen:
+### Sensor Eckstein SE02004
 
-- Exakte Typbezeichnung und Pinbelegung der Sensorplatine.
-- Versorgungsspannung, Masse und Anschluss an GPIO 26.
+| Sensoranschluss | Raspberry Pi Pico |
+| --- | --- |
+| VCC | 3V3 OUT (Pin 36) |
+| GND | GND |
+| A0 / AO | GPIO 26 / ADC0 (Pin 31) |
+| D0 / DO | Bewusst nicht angeschlossen |
+
+Die Anschlussbeschriftung auf der Sensorplatine ist gegebenenfalls noch visuell zu bestätigen.
+
+Die folgenden Angaben sind am vorhandenen Aufbau noch zu prüfen und einzutragen:
+
 - Gegebenenfalls Widerstände, deren Werte und weitere Bauteile.
 - Verwendete Lichtquelle und deren Versorgung.
-- Schaltbild oder eindeutige Anschlusstabelle für den nachgebauten Referenzstand.
 
 Bis diese Angaben bestätigt sind, ist diese Datei **keine vollständige Verdrahtungsanleitung**. Die zulässigen Spannungsgrenzen der Pico-ADC-Eingänge sowie die Polarität und Versorgung des konkret verwendeten Sensors sind bei der Dokumentation und beim Nachbau zu beachten.
 
