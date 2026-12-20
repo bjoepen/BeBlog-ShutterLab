@@ -14,6 +14,14 @@ Ein schlankes Desktopwerkzeug zur Messung, Auswertung und Dokumentation der Vers
 - PDF-Korrekturkarten (85 × 55 mm), CSV- und Markdown-Export.
 - Simulationsmodus ohne Speicherung fiktiver Messwerte.
 
+## Hardware und Messstand
+
+Für die optische Messung steht ein kompakter, manuell verstellbarer Prüfstand mit 3D-gedruckten Bauteilen zur Verfügung. Der Sensor lässt sich in Höhe und Tiefe positionieren, der Ausleger bei Bedarf um 180° drehen.
+
+![Montierter ShutterLab-Messstand](hardware/images/IMG_2375.jpeg)
+
+Die [Hardwaredokumentation](hardware/README.md) ergänzt die bestehende [Firmware-Dokumentation](firmware/README.md) um den mechanischen Aufbau, die Stückliste und die Verdrahtung.
+
 ## Installation und Bedienung
 
 Die primäre Zielplattform ist macOS auf Apple Silicon. Die DMG wird lokal aus dem Repository gebaut; siehe [Entwicklung und Release](docs/development.md). Die Anwendung aus der DMG in den Programme-Ordner ziehen.
